@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Interview Management</title>
+</head>
+<body>
+<h1> HELLO WORKING </h1>
+<h2>Interview Process Management</h2>
+
+<form action="/add" method="post">
+    <input type="text" name="name" placeholder="Candidate Name" required>
+    <input type="text" name="role" placeholder="Role" required>
+
+    <select name="status">
+        <option>Applied</option>
+        <option>Interview</option>
+        <option>Selected</option>
+        <option>Rejected</option>
+    </select>
+
+    <button type="submit">Add</button>
+</form>
+
+<hr>
+<p th:text="${candidates}"></p>
+<table border="1">
+<tr>
+    <th>Name</th>
+    <th>Role</th>
+    <th>Status</th>
+    <th>Actions</th>
+</tr>
+
+<tr th:each="c : ${candidates}">
+    <td th:text="${c.name}"></td>
+    <td th:text="${c.role}"></td>
+    <td th:text="${c.status}"></td>
+
+    <td>
+        <a th:href="@{/edit/{id}(id=${c.id})}">Edit</a> |
+        <a th:href="@{/delete/{id}(id=${c.id})}"
+           onclick="return confirm('Delete?')">Delete</a>
+    </td>
+</tr>
+
+</table>
+
+</body>
+</html>

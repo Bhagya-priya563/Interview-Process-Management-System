@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Edit Candidate</title>
+</head>
+<body>
+
+<h2>Edit Candidate</h2>
+
+<form action="/update" method="post">
+
+    <input type="hidden" name="id" th:value="${candidate.id}">
+
+    <input type="text" name="name" th:value="${candidate.name}" required>
+    <input type="text" name="role" th:value="${candidate.role}" required>
+
+    <select name="status">
+        <option th:selected="${candidate.status == 'Applied'}">Applied</option>
+        <option th:selected="${candidate.status == 'Interview'}">Interview</option>
+        <option th:selected="${candidate.status == 'Selected'}">Selected</option>
+        <option th:selected="${candidate.status == 'Rejected'}">Rejected</option>
+    </select>
+
+    <button type="submit">Update</button>
+
+</form>
+
+<a href="/">Back</a>
+
+</body>
+</html>
